@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.cloudinaryRoutes = void 0;
+const controllers_1 = require("@/controllers");
+const express_1 = require("express");
+const cloudinaryRoutes = (0, express_1.Router)();
+exports.cloudinaryRoutes = cloudinaryRoutes;
+const routes = cloudinaryRoutes;
+routes.post("/upload", controllers_1.cloudinaryUpload);
+routes.delete("/delete", controllers_1.cloudinaryDelete);
