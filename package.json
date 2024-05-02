@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "ts-node -r tsconfig-paths/register src/index.ts",
     "start": "node dist/index.js",
-    "postbuild": "ef-tspm",
     "tsc": "tsc",
-    "build": "npm run tsc && npm run postbuild"
+    "build": "tsc && tsc-alias"
+  },
+  "imports": {
+    "@/*": "./dist"
   },
   "keywords": [],
   "author": "Jefferson Lopez",
@@ -19,10 +21,10 @@
     "dotenv": "16.4.5",
     "express": "4.19.2",
     "express-fileupload": "1.5.0",
-    "fs-extra": "11.2.0"
+    "fs-extra": "11.2.0",
+    "tsc-alias": "^1.8.8"
   },
   "devDependencies": {
-    "@ef-carbon/tspm": "2.2.5",
     "@types/cors": "2.8.17",
     "@types/express": "4.17.21",
     "@types/express-fileupload": "1.5.0",
